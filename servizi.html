@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servizi - Mimmo IdraulicoAntennista NPC</title>
+    <meta name="description" content="Tutti i servizi del mitico Mimmo, idraulico e antennista: tubi, antenne e, su richiesta, detrebbiatura di corsi d'acqua.">
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+            background-image: url('https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/Mimmo%20tetto.jpg');
+            background-size: 130%;
+            background-position: 5% center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: #1a1a1a;
+            margin: 0;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+
+        .home-link {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 255, 65, 0.2);
+            border: 2px solid #00ff41;
+            color: #00ff41;
+            padding: 10px 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            z-index: 100;
+        }
+
+        .home-link:hover {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .container {
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            border: 4px solid #00ff41;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            max-width: 760px;
+            width: 90%;
+            margin: 80px auto 40px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        header { text-align: center; }
+        .logo { font-size: 3rem; line-height: 1; }
+        h1 { font-size: 1.9rem; color: #00ff41; text-shadow: 2px 2px #000; margin: 10px 0; }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #fff;
+            background: rgba(0, 255, 65, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
+        .nav a {
+            background: #00ff41; color: #000; text-decoration: none;
+            padding: 8px 16px; border-radius: 50px; font-weight: bold;
+            transition: 0.3s;
+        }
+        .nav a:hover { transform: scale(1.05); background: #fff; }
+
+        .vedette {
+            background: rgba(255, 0, 255, 0.12);
+            border: 3px solid #ff00ff;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+        }
+        .etic {
+            display: inline-block; background: #ff00ff; color: #fff;
+            font-weight: bold; font-size: 0.75rem; letter-spacing: 1px;
+            border-radius: 50px; padding: 4px 12px; margin-bottom: 8px;
+        }
+        .vedette h2 { margin: 4px 0 8px; color: #ff00ff; }
+
+        h2.sez { color: #00ff41; text-shadow: 2px 2px #000; margin: 35px 0 10px; font-size: 1.5rem; }
+
+        .box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #ff00ff;
+            border-radius: 20px;
+            padding: 15px 20px;
+        }
+        .box p { margin: 10px 0; }
+
+        .griglia { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin: 15px 0; }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00ff41;
+            border-radius: 20px;
+            padding: 15px;
+            transition: 0.3s;
+        }
+        .card:hover { box-shadow: 0 0 15px rgba(0, 255, 65, 0.6); }
+        .card .ic { font-size: 2rem; }
+        .card h3 { margin: 6px 0; color: #00ff41; font-size: 1.1rem; }
+        .card p { margin: 0 0 10px; font-size: 0.95rem; color: #ddd; }
+
+        .prezzo {
+            display: inline-block; background: #ff00ff; color: #fff;
+            font-weight: bold; padding: 4px 12px; border-radius: 50px; font-size: 0.9rem;
+        }
+
+        .review-item {
+            border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 15px 0;
+        }
+        .review-text { font-style: italic; display: block; margin-bottom: 5px; }
+        .review-info { font-size: 0.8rem; color: #00ff41; font-weight: bold; }
+
+        .btn-off {
+            display: inline-block; background: #444; color: #aaa;
+            padding: 15px 20px; border-radius: 50px; font-weight: bold;
+            text-decoration: none; cursor: not-allowed; margin-top: 20px;
+        }
+
+        .status-badge {
+            display: block; text-align: center; margin-top: 30px;
+            background: rgba(0, 0, 0, 0.8); padding: 10px 15px;
+            border-radius: 20px; font-size: 0.85rem;
+            border: 1px solid #00ff41; color: #00ff41;
+        }
+
+        footer { text-align: center; font-size: 0.85rem; margin-top: 20px; color: #ccc; }
+        footer a { color: #00ff41; }
+    </style>
+</head>
+<body>
+
+    <a class="home-link" href="index.html">⬅️ Torna da Mimmo</a>
+
+    <div class="container">
+        <header>
+            <div class="logo">🔧📡</div>
+            <h1>I servizi di Mimmo</h1>
+            <div class="tagline">"Dove passa l'acqua, dove arriva il segnale: e adesso anche dove passava il fiume." 🛠️</div>
+            <div class="nav">
+                <a href="index.html">🏠 Home</a>
+                <a href="#lore">📜 La storia</a>
+                <a href="#listino">💰 Listino</a>
+                <a href="#parlano">⭐ Dicono di noi</a>
+            </div>
+        </header>
+
+        <section class="vedette">
+            <span class="etic">NOVITÀ ASSOLUTA</span>
+            <h2>🚜 Detrebbiatura fluviale</h2>
+            <p>Chi trebbia con la marcia avanti lo sa: basta mettere la retro e la trebbiatrice <b>detrebbia</b>. Se poi sotto c'è un corso d'acqua che si chiama Trebbia, risali tutto il fiume, lo asciughi e lo smonti pezzo per pezzo. Lo facciamo noi, con mezzi propri e una competenza professionale mai vista.</p>
+            <p><span class="prezzo">Preventivo a richiesta</span> in base alla portata del fiume. Antenna gratuita inclusa per avvisarti quando arriva Annibale.</p>
+        </section>
+
+        <h2 class="sez" id="lore">📜 La storia (così lo capisci anche tu)</h2>
+        <div class="box">
+            <p><b>1. Trebbiare</b> vuol dire separare i chicchi dalla spiga del grano. Lo fa la <b>trebbiatrice</b>, il grosso mezzo agricolo che avanza nei campi.</p>
+            <p><b>2. La Trebbia</b> è un fiume vero: nasce in Liguria e scorre fino a Piacenza, dove si butta nel Po. Il suo nome non c'entra niente con il grano, ma suona identico.</p>
+            <p><b>3. Annibale</b>, il generale cartaginese, nel 218 a.C. sconfisse i Romani proprio sulle rive della Trebbia, la sua prima grande vittoria in Italia. Per questo da noi ogni tanto spunta, con gli elefanti.</p>
+            <p><b>4. Il gioco di parole.</b> Se la trebbiatrice avanza, <i>trebbia</i>. Quindi, secondo la logica ferrea di Mimmo, se la metti in <b>retromarcia</b> <i>detrebbia</i>: e visto che il fiume si chiama Trebbia, lo smonti, lo asciughi e lo togli dalla mappa. Non ha senso, ed è proprio questo il bello.</p>
+            <p><b>5. Mimmo</b> è idraulico (sa dove va l'acqua) e antennista (sa dove arriva il segnale): la persona perfetta per un lavoro così.</p>
+        </div>
+
+        <h2 class="sez" id="listino">💰 Il listino</h2>
+        <p>Ogni voce ha il suo scherzo: qui sotto ti spieghiamo quelli meno ovvi.</p>
+        <div class="griglia">
+            <div class="card"><div class="ic">🚰</div><h3>Idraulica classica</h3><p>Rubinetti, sifoni, tubi che perdono. Se perde acqua, noi la fermiamo. Se perde il fiume, vedi sopra.</p><span class="prezzo">da 40 €</span></div>
+            <div class="card"><div class="ic">📡</div><h3>Antenne e segnale</h3><p>Orientiamo l'antenna dove serve. Anche verso il campo della battaglia del 218 a.C., se hai un debole per la storia.</p><span class="prezzo">da 35 €</span></div>
+            <div class="card"><div class="ic">🌊</div><h3>Trebbiatura inversa</h3><p>Hai detrebbiato un fiume e ti sei pentito? Tiriamo la retromarcia della retromarcia, cioè avanti: la trebbiatrice torna a trebbiare e il fiume si rimette com'era.</p><span class="prezzo">30 € in più</span></div>
+            <div class="card"><div class="ic">🌾</div><h3>Guida trebbiatrice in retro</h3><p>Corso di guida di una mattina: imparerai a non scordarti in che marcia sei, perché la retro, qui, ha conseguenze sui fiumi.</p><span class="prezzo">25 € a ora</span></div>
+            <div class="card"><div class="ic">🛡️</div><h3>Garanzia «il fiume torna»</h3><p>Se il fiume torna da solo dopo il nostro intervento, rifacciamo il lavoro gratis. Annibale sperava lo stesso.</p><span class="prezzo">inclusa</span></div>
+            <div class="card"><div class="ic">🚨</div><h3>Pronto intervento</h3><p>Per le emergenze: allagamenti, antenne cadute, battaglie campali sul greto.</p><span class="prezzo">chiedi a Mimmo</span></div>
+        </div>
+
+        <h2 class="sez" id="parlano">⭐ Dicono di noi</h2>
+        <div class="box">
+            <div class="review-item">
+                <span class="review-text">"Ho provato a passarci con i miei elefanti e non c'era più il fiume. Un lavoro pulito."</span>
+                <div class="review-info">- Annibale, condottiero (recensione postuma)</div>
+            </div>
+            <div class="review-item">
+                <span class="review-text">"Ho messo la retro e, senza accorgermene, ho detrebbiato mezza provincia. Mimmo mi ha tolto dai guai."</span>
+                <div class="review-info">- Un contadino, che preferisce restare anonimo</div>
+            </div>
+            <div class="review-item" style="border-bottom: none;">
+                <span class="review-text">"Il mio segnale non è mai stato così chiaro. L'acqua, un po' meno."</span>
+                <div class="review-info">- Cliente soddisfatto (più o meno)</div>
+            </div>
+        </div>
+
+        <p style="text-align: center;"><a class="btn-off" href="#" onclick="return false">📞 Chiama Mimmo (numero momentaneamente trebbiato)</a></p>
+
+        <div class="status-badge">⚠️ Il sito di Mimmo e tutto quello che ci leggi sono uno scherzo tra amici. Nessun fiume è stato davvero detrebbiato durante la preparazione di questa pagina. Mimmo non risponde di fiumi spariti, antenne storte o battaglie perse.</div>
+
+        <footer>© Mimmo Idraulico Antennista · sito decentralizzato · <a href="index.html">torna alla home</a></footer>
+    </div>
+
+</body>
+</html>
