@@ -6,28 +6,30 @@
     <title>Servizi - Mimmo IdraulicoAntennista NPC</title>
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#1a1a1a">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E">
-    <meta name="description" content="Tutti i servizi del mitico Mimmo, idraulico e antennista: tubi, antenne e, su richiesta, detrebbiatura di corsi d'acqua.">
+    <meta name="description" content="Tutti i servizi del mitico Mimmo, IdraulicoAntennista: tubi, antenne e, su richiesta, detrebbiatura di corsi d’acqua.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="I servizi di Mimmo IdraulicoAntennista">
+    <meta property="og:description" content="Listino, antenne e la nuovissima detrebbiatura fluviale.">
+    <meta property="og:image" content="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/PickMimmo-v4.jpg">
+    <meta property="og:image:alt" content="Mimmo IdraulicoAntennista">
     <style>
         :root { color-scheme: dark; }
         .skip { position: absolute; left: -9999px; top: 10px; background: #00ff41; color: #000; padding: 10px 15px; border-radius: 10px; font-weight: bold; z-index: 1000; }
         .skip:focus { left: 10px; }
         a:focus-visible, button:focus-visible, audio:focus-visible, [tabindex]:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        a, button { touch-action: manipulation; }
         h1, h2, h3 { text-wrap: balance; }
+        h1, h2, h3, p, a, button, span { overflow-wrap: anywhere; }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition: none !important; animation: none !important; }
             .btn:hover, .nav a:hover { transform: none !important; }
         }
-        @media (pointer: coarse) { body { background-attachment: scroll; } }
         h2.sez, .vedette { scroll-margin-top: 90px; }
         body {
             font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
-            background-image: url('https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/Mimmo%20tetto.jpg');
-            background-size: 130%;
-            background-position: 5% center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
             background-color: #1a1a1a;
             margin: 0;
             overflow-x: hidden;
@@ -37,16 +39,21 @@
         body::before {
             content: "";
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/Mimmo%20tetto.jpg') 5% center / cover no-repeat;
             z-index: 0;
+            pointer-events: none;
         }
+        @media (min-aspect-ratio: 3/2) { body::before { background-size: auto, 130%; } }
 
         .home-link {
             position: fixed;
             top: max(20px, env(safe-area-inset-top));
             left: max(20px, env(safe-area-inset-left));
-            background: rgba(0, 255, 65, 0.2);
+            background: #062b0f;
+            max-width: calc(100vw - 40px);
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
             border: 2px solid #00ff41;
             color: #00ff41;
             padding: 10px 15px;
@@ -95,6 +102,7 @@
         .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 10px; }
         .nav a {
             background: #00ff41; color: #000; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px; min-height: 44px; box-sizing: border-box;
             padding: 8px 16px; border-radius: 50px; font-weight: bold;
             transition: transform 0.3s, background-color 0.3s;
         }
@@ -113,7 +121,24 @@
             font-weight: bold; font-size: 0.75rem; letter-spacing: 1px;
             border-radius: 50px; padding: 4px 12px; margin-bottom: 8px;
         }
-        .vedette h2 { margin: 4px 0 8px; color: #ff00ff; }
+        .vedette h2 { margin: 4px 0 8px; color: #ff00ff; font-size: clamp(1.1rem, 5.6vw, 1.5rem); }
+
+        /* Trebbiatrice in retromarcia: guarda a destra, va a sinistra e si porta via il fiume */
+        .scena { container-type: inline-size; position: relative; height: 150px; overflow: hidden; margin: 15px 0 10px; border: 2px solid #00ff41; border-radius: 20px; background: linear-gradient(#0b1f3a 0 62%, #6b4a1f 62%); }
+        .letto { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-size: 0.95rem; font-weight: bold; color: #fff; }
+        .fiume { position: absolute; left: 0; bottom: 0; width: calc(100cqw - 80px); height: 57px; background: repeating-linear-gradient(100deg, #1479c9 0 26px, #2b9bea 26px 40px); border-top: 3px solid #bfe6ff; box-sizing: border-box; }
+        .treb { position: absolute; left: 0; bottom: 14px; width: 160px; height: auto; transform: translateX(calc(100cqw - 165px)); }
+        .treb .gira { transform-box: fill-box; transform-origin: center; }
+        .scena.va .treb { animation: retro 5s linear forwards; }
+        .scena.va .fiume { animation: asciuga 5s linear forwards; }
+        .scena.va .gira { animation: ruota 1.2s linear 4; }
+        .scena.fatto .treb, .scena.fatto .fiume { visibility: hidden; }
+        @keyframes retro { from { transform: translateX(calc(100cqw - 165px)); } to { transform: translateX(-165px); } }
+        @keyframes asciuga { from { transform: translateX(0); } to { transform: translateX(-100cqw); } }
+        @keyframes ruota { to { transform: rotate(-360deg); } }
+        .btn-retro { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border: none; border-radius: 50px; background: #00ff41; color: #000; font: inherit; font-weight: bold; cursor: pointer; }
+        .btn-retro:hover { background: #fff; }
+        #esito-retro { margin: 10px 0 0; min-height: 1.4em; }
 
         h2.sez { color: #00ff41; text-shadow: 2px 2px #000; margin: 35px 0 10px; font-size: 1.5rem; }
 
@@ -165,6 +190,7 @@
 
         footer { text-align: center; font-size: 0.85rem; margin-top: 20px; color: #ccc; }
         footer a { color: #00ff41; }
+        footer a:hover { color: #fff; }
     </style>
 </head>
 <body>
@@ -176,38 +202,59 @@
         <header>
             <div class="logo"><span aria-hidden="true">🔧📡</span></div>
             <h1>I servizi di Mimmo</h1>
-            <div class="tagline">“Dove passa l'acqua, dove arriva il segnale: e adesso anche dove passava il fiume.” <span aria-hidden="true">🛠️</span></div>
-            <div class="nav">
+            <div class="tagline">“Dove passa l’acqua, dove arriva il segnale: e adesso anche dove passava il fiume.” <span aria-hidden="true">🛠️</span></div>
+            <nav class="nav" aria-label="Sezioni">
                 <a href="index.html"><span aria-hidden="true">🏠</span> Home</a>
                 <a href="#lore"><span aria-hidden="true">📜</span> La storia</a>
                 <a href="#listino"><span aria-hidden="true">💰</span> Listino</a>
                 <a href="#parlano"><span aria-hidden="true">⭐</span> Dicono di noi</a>
-            </div>
+            </nav>
         </header>
 
         <section class="vedette">
             <span class="etic">NOVITÀ ASSOLUTA</span>
             <h2><span aria-hidden="true">🚜</span> Detrebbiatura fluviale</h2>
-            <p>Chi trebbia con la marcia avanti lo sa: basta mettere la retro e la trebbiatrice <b>detrebbia</b>. Se poi sotto c'è un corso d'acqua che si chiama Trebbia, risali tutto il fiume, lo asciughi e lo smonti pezzo per pezzo. Lo facciamo noi, con mezzi propri e una competenza professionale mai vista.</p>
+            <p>Chi trebbia con la marcia avanti lo sa: basta mettere la retro e la trebbiatrice <b>detrebbia</b>. Se poi sotto c’è un corso d’acqua che si chiama Trebbia, risali tutto il fiume, lo asciughi e lo smonti pezzo per pezzo. Lo facciamo noi, con mezzi propri e una competenza professionale mai vista.</p>
             <p><span class="prezzo">Preventivo a richiesta</span> in base alla portata del fiume. Antenna gratuita inclusa per avvisarti quando arriva Annibale.</p>
+            <div class="scena" id="scena" role="img" aria-label="Una trebbiatrice va in retromarcia lungo il fiume Trebbia e lo fa sparire">
+                <div class="letto">Qui c’era la Trebbia</div>
+                <div class="fiume"></div>
+                <svg class="treb" viewBox="0 0 160 100" aria-hidden="true" focusable="false">
+                    <path d="M18 30 L8 12 L14 9 L28 28 Z" fill="#0c8f2c"/>
+                    <path d="M12 28 H92 L100 44 V70 H12 Z" fill="#00c935" stroke="#043d12" stroke-width="2"/>
+                    <path d="M78 8 H104 L112 44 H78 Z" fill="#bfe6ff" stroke="#043d12" stroke-width="3"/>
+                    <path d="M74 5 H108 V10 H74 Z" fill="#043d12"/>
+                    <circle cx="92" cy="24" r="6" fill="#e8b48a"/><path d="M85 22 a7 7 0 0 1 14 0 h4 v2 H85 Z" fill="#23365f"/><path d="M88 28 h9" stroke="#2a1a10" stroke-width="2.5"/><path d="M84 44 v-8 q8 -7 16 0 v8 Z" fill="#e02020"/>
+                    <rect x="17" y="40" width="54" height="17" rx="3" fill="#ff00ff"/>
+                    <text x="44" y="53" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#000">MIMMO</text>
+                    <path d="M98 58 L128 76 L124 84 L96 70 Z" fill="#0c8f2c" stroke="#043d12" stroke-width="2"/>
+                    <path d="M122 88 H158 L152 94 H120 Z" fill="#c9ced6"/>
+                    <g class="gira"><circle cx="138" cy="74" r="15" fill="none" stroke="#ffd21f" stroke-width="3"/><path d="M138 59 V89 M123 74 H153 M127.4 63.4 L148.6 84.6 M148.6 63.4 L127.4 84.6" stroke="#ffd21f" stroke-width="2.5"/></g>
+                    <g class="gira"><circle cx="88" cy="78" r="20" fill="#1b1b1b" stroke="#555" stroke-width="2"/><circle cx="88" cy="78" r="9" fill="#ffd21f"/><path d="M88 60 V69 M88 87 V96 M70 78 H79 M97 78 H106" stroke="#777" stroke-width="3"/></g>
+                    <g class="gira"><circle cx="28" cy="85" r="13" fill="#1b1b1b" stroke="#555" stroke-width="2"/><circle cx="28" cy="85" r="5" fill="#ffd21f"/><path d="M28 74 V79 M28 91 V96" stroke="#777" stroke-width="3"/></g>
+                    <rect x="8" y="58" width="6" height="8" rx="1" fill="#fff"/><rect x="8" y="48" width="6" height="8" rx="1" fill="#ff2a2a"/>
+                </svg>
+            </div>
+            <button type="button" class="btn-retro" id="btn-retro"><span aria-hidden="true">🔄</span> <span id="txt-retro">Ingrana la retro</span></button>
+            <p id="esito-retro" role="status"></p>
         </section>
 
         <h2 class="sez" id="lore"><span aria-hidden="true">📜</span> La storia (così lo capisci anche tu)</h2>
         <div class="box">
             <p><b>1. Trebbiare</b> vuol dire separare i chicchi dalla spiga del grano. Lo fa la <b>trebbiatrice</b>, il grosso mezzo agricolo che avanza nei campi.</p>
-            <p><b>2. La Trebbia</b> è un fiume vero: nasce in Liguria e scorre fino a Piacenza, dove si butta nel Po. Il suo nome non c'entra niente con il grano, ma suona identico.</p>
+            <p><b>2. La Trebbia</b> è un fiume vero: nasce in Liguria e scorre fino a Piacenza, dove si butta nel Po. Il suo nome non c’entra niente con il grano, ma suona identico.</p>
             <p><b>3. Annibale</b>, il generale cartaginese, nel 218 a.C. sconfisse i Romani proprio sulle rive della Trebbia, la sua prima grande vittoria in Italia. Per questo da noi ogni tanto spunta, con gli elefanti.</p>
             <p><b>4. Il gioco di parole.</b> Se la trebbiatrice avanza, <i>trebbia</i>. Quindi, secondo la logica ferrea di Mimmo, se la metti in <b>retromarcia</b> <i>detrebbia</i>: e visto che il fiume si chiama Trebbia, lo smonti, lo asciughi e lo togli dalla mappa. Non ha senso, ed è proprio questo il bello.</p>
-            <p><b>5. Mimmo</b> è idraulico (sa dove va l'acqua) e antennista (sa dove arriva il segnale): la persona perfetta per un lavoro così.</p>
+            <p><b>5. Mimmo</b> è idraulico (sa dove va l’acqua) e antennista (sa dove arriva il segnale): la persona perfetta per un lavoro così.</p>
         </div>
 
         <h2 class="sez" id="listino"><span aria-hidden="true">💰</span> Il listino</h2>
         <p>Ogni voce ha il suo scherzo: qui sotto ti spieghiamo quelli meno ovvi.</p>
         <div class="griglia">
-            <div class="card"><div class="ic"><span aria-hidden="true">🚰</span></div><h3>Idraulica classica</h3><p>Rubinetti, sifoni, tubi che perdono. Se perde acqua, noi la fermiamo. Se perde il fiume, vedi sopra.</p><span class="prezzo">da 40 €</span></div>
-            <div class="card"><div class="ic"><span aria-hidden="true">📡</span></div><h3>Antenne e segnale</h3><p>Orientiamo l'antenna dove serve. Anche verso il campo della battaglia del 218 a.C., se hai un debole per la storia.</p><span class="prezzo">da 35 €</span></div>
-            <div class="card"><div class="ic"><span aria-hidden="true">🌊</span></div><h3>Trebbiatura inversa</h3><p>Hai detrebbiato un fiume e ti sei pentito? Tiriamo la retromarcia della retromarcia, cioè avanti: la trebbiatrice torna a trebbiare e il fiume si rimette com'era.</p><span class="prezzo">30 € in più</span></div>
-            <div class="card"><div class="ic"><span aria-hidden="true">🌾</span></div><h3>Guida trebbiatrice in retro</h3><p>Corso di guida di una mattina: imparerai a non scordarti in che marcia sei, perché la retro, qui, ha conseguenze sui fiumi.</p><span class="prezzo">25 € a ora</span></div>
+            <div class="card"><div class="ic"><span aria-hidden="true">🚰</span></div><h3>Idraulica classica</h3><p>Rubinetti, sifoni, tubi che perdono. Se perde acqua, noi la fermiamo. Se perde il fiume, vedi sopra.</p><span class="prezzo">da 40&nbsp;€</span></div>
+            <div class="card"><div class="ic"><span aria-hidden="true">📡</span></div><h3>Antenne e segnale</h3><p>Orientiamo l’antenna dove serve. Anche verso il campo della battaglia del 218 a.C., se hai un debole per la storia.</p><span class="prezzo">da 35&nbsp;€</span></div>
+            <div class="card"><div class="ic"><span aria-hidden="true">🌊</span></div><h3>Trebbiatura inversa</h3><p>Hai detrebbiato un fiume e ti sei pentito? Tiriamo la retromarcia della retromarcia, cioè avanti: la trebbiatrice torna a trebbiare e il fiume si rimette com’era.</p><span class="prezzo">30&nbsp;€ in più</span></div>
+            <div class="card"><div class="ic"><span aria-hidden="true">🌾</span></div><h3>Guida trebbiatrice in retro</h3><p>Corso di guida di una mattina: imparerai a non scordarti in che marcia sei, perché la retro, qui, ha conseguenze sui fiumi.</p><span class="prezzo">25&nbsp;€ l’ora</span></div>
             <div class="card"><div class="ic"><span aria-hidden="true">🛡️</span></div><h3>Garanzia «il fiume torna»</h3><p>Se il fiume torna da solo dopo il nostro intervento, rifacciamo il lavoro gratis. Annibale sperava lo stesso.</p><span class="prezzo">inclusa</span></div>
             <div class="card"><div class="ic"><span aria-hidden="true">🚨</span></div><h3>Pronto intervento</h3><p>Per le emergenze: allagamenti, antenne cadute, battaglie campali sul greto.</p><span class="prezzo">chiedi a Mimmo</span></div>
         </div>
@@ -215,7 +262,7 @@
         <h2 class="sez" id="parlano"><span aria-hidden="true">⭐</span> Dicono di noi</h2>
         <div class="box">
             <div class="review-item">
-                <span class="review-text">“Ho provato a passarci con i miei elefanti e non c'era più il fiume. Un lavoro pulito.”</span>
+                <span class="review-text">“Ho provato a passarci con i miei elefanti e non c’era più il fiume. Un lavoro pulito.”</span>
                 <div class="review-info">- Annibale, condottiero (recensione postuma)</div>
             </div>
             <div class="review-item">
@@ -223,7 +270,7 @@
                 <div class="review-info">- Un contadino, che preferisce restare anonimo</div>
             </div>
             <div class="review-item" style="border-bottom: none;">
-                <span class="review-text">“Il mio segnale non è mai stato così chiaro. L'acqua, un po' meno.”</span>
+                <span class="review-text">“Il mio segnale non è mai stato così chiaro. L’acqua, un po’ meno.”</span>
                 <div class="review-info">- Cliente soddisfatto (più o meno)</div>
             </div>
         </div>
@@ -232,8 +279,40 @@
 
         <div class="status-badge"><span aria-hidden="true">⚠️</span> Il sito di Mimmo e tutto quello che ci leggi sono uno scherzo tra amici. Nessun fiume è stato davvero detrebbiato durante la preparazione di questa pagina. Mimmo non risponde di fiumi spariti, antenne storte o battaglie perse.</div>
 
-        <footer>© Mimmo Idraulico Antennista · sito decentralizzato · <a href="index.html">torna alla home</a></footer>
+        <footer>© Mimmo IdraulicoAntennista · sito decentralizzato · <a href="index.html">torna alla home</a></footer>
     </main>
+
+    <script>
+        (function () {
+            var scena = document.getElementById('scena'), btn = document.getElementById('btn-retro');
+            var txt = document.getElementById('txt-retro'), esito = document.getElementById('esito-retro');
+            var fermo = window.matchMedia('(prefers-reduced-motion: reduce)');
+            function fine() {
+                scena.classList.remove('va'); scena.classList.add('fatto');
+                txt.textContent = 'Rimetti il fiume';
+                esito.textContent = 'Fiume detrebbiato. Annibale ringrazia.';
+            }
+            function parti() {
+                if (scena.classList.contains('va')) { return; }
+                scena.classList.remove('fatto'); txt.textContent = 'Ingrana la retro';
+                esito.textContent = 'Bip… bip… bip… Mimmo in retromarcia.';
+                if (fermo.matches) { fine(); } else { scena.classList.add('va'); }
+            }
+            scena.addEventListener('animationend', function (e) { if (e.animationName === 'retro') { fine(); } });
+            btn.addEventListener('click', function () {
+                if (scena.classList.contains('fatto')) {
+                    scena.classList.remove('fatto'); txt.textContent = 'Ingrana la retro';
+                    esito.textContent = 'Il fiume è tornato. Fanno 30 € in più.';
+                } else { parti(); }
+            });
+            if ('IntersectionObserver' in window && !fermo.matches) {
+                var occhio = new IntersectionObserver(function (v) {
+                    if (v[0].isIntersecting) { occhio.disconnect(); if (!scena.classList.contains('fatto')) { parti(); } }
+                }, { threshold: 0.8 });
+                occhio.observe(scena);
+            }
+        })();
+    </script>
 
 </body>
 </html>

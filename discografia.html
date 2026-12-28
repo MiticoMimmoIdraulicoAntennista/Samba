@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Discografia - Mimmo IdraulicoAntennista NPC</title>
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#1a1a1a">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E">
+    <meta name="description" content="Tutte le canzoni di Mimmo IdraulicoAntennista, da ascoltare con il tubo in mano.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:title" content="Discografia di Mimmo IdraulicoAntennista">
+    <meta property="og:description" content="Tutte le canzoni di Mimmo, da ascoltare con il tubo in mano.">
+    <meta property="og:image" content="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/PickMimmo-v4.jpg">
+    <meta property="og:image:alt" content="Mimmo IdraulicoAntennista">
+    <style>
+        :root { color-scheme: dark; }
+        .skip { position: absolute; left: -9999px; top: 10px; background: #00ff41; color: #000; padding: 10px 15px; border-radius: 10px; font-weight: bold; z-index: 1000; }
+        .skip:focus { left: 10px; }
+        a:focus-visible, button:focus-visible, audio:focus-visible, [tabindex]:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        a, button { touch-action: manipulation; }
+        h1, h2, h3 { text-wrap: balance; }
+        h1, h2, h3, p, a, button, span { overflow-wrap: anywhere; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
+            .btn:hover, .nav a:hover { transform: none !important; }
+        }
+        h2.sez, .vedette { scroll-margin-top: 90px; }
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+            background-color: #1a1a1a;
+            margin: 0;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/Mimmo%20tetto.jpg') 5% center / cover no-repeat;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @media (min-aspect-ratio: 3/2) { body::before { background-size: auto, 130%; } }
+
+        .home-link {
+            position: fixed;
+            top: max(20px, env(safe-area-inset-top));
+            left: max(20px, env(safe-area-inset-left));
+            background: #062b0f;
+            max-width: calc(100vw - 40px);
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+            border: 2px solid #00ff41;
+            color: #00ff41;
+            padding: 10px 15px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+            z-index: 100;
+        }
+
+        .home-link:hover {
+            background: #00ff41;
+            color: #000;
+            box-shadow: 0 0 15px #00ff41;
+        }
+
+        .container {
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            border: 4px solid #00ff41;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            max-width: 760px;
+            width: 90%;
+            margin: 80px auto 40px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        header { text-align: center; }
+        .logo { font-size: 3rem; line-height: 1; }
+        h1 { font-size: 1.9rem; color: #00ff41; text-shadow: 2px 2px #000; margin: 10px 0; }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #fff;
+            background: rgba(0, 255, 65, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .brani { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 15px; }
+        .brano { background: rgba(255, 255, 255, 0.05); border: 1px solid #ff00ff; border-radius: 20px; padding: 15px; }
+        .brano.suona { border-color: #00ff41; background: #062b0f; }
+        .testa { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .testa h2 { margin: 0; min-width: 0; font-size: 1.15rem; color: #00ff41; }
+        .durata { flex: none; font-variant-numeric: tabular-nums; font-weight: bold; }
+        .nota { margin: 4px 0 0; font-size: 0.9rem; color: #ddd; }
+        .brano audio { display: block; width: 100%; height: 44px; margin-top: 12px; }
+        .err { margin: 8px 0 0; font-size: 0.9rem; }
+        .err:empty { display: none; }
+        footer { text-align: center; font-size: 0.85rem; margin-top: 25px; color: #ccc; }
+        footer a { color: #00ff41; }
+        footer a:hover { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <a class="skip" href="#contenuto">Vai al contenuto</a>
+    <a class="home-link" href="index.html"><span aria-hidden="true">⬅️</span> Torna da Mimmo</a>
+
+    <main class="container" id="contenuto">
+        <header>
+            <div class="logo"><span aria-hidden="true">🎵🔧</span></div>
+            <h1>Discografia</h1>
+            <div class="tagline">“Tubi, antenne e grandi successi.” <span aria-hidden="true">🎤</span></div>
+        </header>
+
+        <ol class="brani" role="list">
+                <li class="brano">
+                    <div class="testa"><h2>A regà ho finito le idee</h2><span class="durata">2:52</span></div>
+                    <audio controls preload="none" aria-label="A regà ho finito le idee"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/a-rega-ho-finito-le-idee.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Fallo!</h2><span class="durata">3:03</span></div>
+                    <audio controls preload="none" aria-label="Fallo!"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/fallo.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il bambino dello spazzino</h2><span class="durata">3:04</span></div>
+                    <audio controls preload="none" aria-label="Il bambino dello spazzino"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-bambino-dello-spazzino.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il Gianni</h2><span class="durata">2:05</span></div>
+                    <audio controls preload="none" aria-label="Il Gianni"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-gianni.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il goniometro sospetto</h2><span class="durata">2:31</span></div>
+                    <audio controls preload="none" aria-label="Il goniometro sospetto"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-goniometro-sospetto.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il parco incendiato</h2><span class="durata">2:35</span></div>
+                    <audio controls preload="none" aria-label="Il parco incendiato"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-parco-incendiato.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il pezzo estivo</h2><span class="durata">3:29</span></div>
+                    <audio controls preload="none" aria-label="Il pezzo estivo"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-pezzo-estivo.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il rattoscimmia</h2><span class="durata">2:28</span></div>
+                    <audio controls preload="none" aria-label="Il rattoscimmia"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-rattoscimmia.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il salmone in frigo</h2><span class="durata">2:52</span></div>
+                    <audio controls preload="none" aria-label="Il salmone in frigo"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-salmone-in-frigo.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Il tronchese</h2><span class="durata">2:11</span></div>
+                    <audio controls preload="none" aria-label="Il tronchese"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/il-tronchese.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>La carbonara</h2><span class="durata">3:16</span></div>
+                    <audio controls preload="none" aria-label="La carbonara"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/la-carbonara.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>La pizza maestosa</h2><span class="durata">3:09</span></div>
+                    <audio controls preload="none" aria-label="La pizza maestosa"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/la-pizza-maestosa.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Le poste italiane</h2><span class="durata">3:05</span></div>
+                    <audio controls preload="none" aria-label="Le poste italiane"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/le-poste-italiane.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Vivo dentro un fucking SUV</h2><span class="durata">2:29</span></div>
+                    <audio controls preload="none" aria-label="Vivo dentro un fucking SUV"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/vivo-dentro-un-fucking-suv.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Senza titolo n. 1</h2><span class="durata">2:51</span></div>
+                    <audio controls preload="none" aria-label="Senza titolo n. 1"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/senza-titolo-n-1.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+                <li class="brano">
+                    <div class="testa"><h2>Senza titolo n. 2</h2><span class="durata">3:13</span></div>
+                    <audio controls preload="none" aria-label="Senza titolo n. 2"><source src="https://cdn.jsdelivr.net/gh/MiticoMimmoIdraulicoAntennista/Samba@main/canzoni/senza-titolo-n-2.m4a" type="audio/mp4"></audio>
+                    <p class="err" role="status"></p>
+                </li>
+        </ol>
+
+        <footer>© Mimmo IdraulicoAntennista · <a href="servizi.html">servizi e listino</a> · <a href="index.html">torna alla home</a></footer>
+    </main>
+
+    <script>
+        var tutti = Array.prototype.slice.call(document.querySelectorAll('audio'));
+        tutti.forEach(function (a) {
+            var riga = a.closest('.brano'), err = riga.querySelector('.err');
+            a.addEventListener('play', function () {
+                tutti.forEach(function (b) { if (b !== a) { b.pause(); } });
+                riga.classList.add('suona'); err.textContent = '';
+            });
+            a.addEventListener('pause', function () { riga.classList.remove('suona'); });
+            a.querySelector('source').addEventListener('error', function () {
+                riga.classList.remove('suona');
+                err.textContent = 'La canzone non parte. Controlla la connessione e ricarica la pagina.';
+            });
+        });
+    </script>
+
+</body>
+</html>
